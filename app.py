@@ -1,4 +1,4 @@
-from flask import Flask
+from flask import Flask, render_template
 from models import db, Service
 
 app = Flask(__name__)
@@ -16,7 +16,7 @@ with app.app_context():
 
 @app.route("/")
 def index():
-    return "Welcome to Appointment Manager!"
+    return render_template("index.html")
 
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0")

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Appointment Manager{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header and navigation -->
+    <header>
+        <div class="container">
+            <a href="{{ url_for('index') }}" class="logo">
+                Appointment Manager
+            </a>
+            <nav>
+                <a href="{{ url_for('index') }}">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>
+                &copy; 2026 Appointment Manager. Developed by
+                <a href="https://williamcarvalhodev.com" target="_blank" rel="noopener noreferrer">
+                    William Carvalho
+                </a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
