@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Services | Appointment Manager{% endblock %}
+
+{% block content %}
+
+<section class="page-heading page-heading-actions">
+    <div>
+        <h1>Services</h1>
+        <p>Manage the services available for booking.</p>
+    </div>
+    <a href="{{ url_for('add_service') }}" class="btn">
+        + Add Service
+    </a>
+</section>
+
+<section class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Service</th>
+                <th>Description</th>
+                <th>Duration</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for service in services %}
+            <tr>
+                <td>{{ service.name }}</td>
+                <td>{{ service.description or "-" }}</td>
+                <td>{{ service.duration }} min</td>
+                <td>€{{ "%.2f"|format(service.price) }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">No services available.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</section>
+
+{% endblock %}
