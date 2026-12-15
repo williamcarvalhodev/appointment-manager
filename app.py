@@ -157,5 +157,16 @@ def delete_service(service_id):
     return redirect(url_for("services"))
 
 
+@app.route("/appointments")
+def appointments():
+    """Display all registered appointments."""
+
+    appointments = Appointment.query.order_by(Appointment.date).all()
+
+    return render_template(
+        "appointments.html",
+        appointments=appointments
+    )
+
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0")
