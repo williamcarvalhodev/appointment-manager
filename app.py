@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for
-from models import db, Service
+from models import db, Service, Appointment
 
 app = Flask(__name__)
 
