@@ -114,6 +114,21 @@ table {
     border-collapse: collapse;
 }
 
+.table-actions {
+    white-space: nowrap;
+}
+
+.btn-edit {
+    background-color: #E5EEF8;
+    color: #245A91;
+    padding: 7px 14px;
+    font-size: 13px;
+}
+
+.btn-edit:hover {
+    background-color: #D2E2F3;
+}
+
 th,
 td {
     padding: 15px;
