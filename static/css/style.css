@@ -118,15 +118,31 @@ table {
     white-space: nowrap;
 }
 
-.btn-edit {
+.btn.btn-edit {
     background-color: #E5EEF8;
     color: #245A91;
-    padding: 7px 14px;
+    padding: 8px 14px;
     font-size: 13px;
 }
 
-.btn-edit:hover {
+.btn.btn-edit:hover {
     background-color: #D2E2F3;
+}
+
+.delete-form {
+    display: inline-block;
+    margin-left: 5px;
+}
+
+.btn.btn-delete {
+    background-color: #FDE8E8;
+    color: #A12626;
+    padding: 8px 14px;
+    font-size: 13px;
+}
+
+.btn.btn-delete:hover {
+    background-color: #F5CCCC;
 }
 
 th,

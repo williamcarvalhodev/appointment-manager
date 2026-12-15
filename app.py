@@ -143,6 +143,16 @@ def edit_service(service_id):
 
     return render_template("edit_service.html", service=service)
 
+@app.route("/services/delete/<int:service_id>", methods=["POST"])
+def delete_service(service_id):
+    """Delete an existing service from the database."""
+
+    service = db.get_or_404(Service, service_id)
+
+    db.session.delete(service)
+    db.session.commit()
+
+    return redirect(url_for("services"))
 
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0")
