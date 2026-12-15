@@ -138,9 +138,18 @@ def edit_service(service_id):
 
 @app.route("/services/delete/<int:service_id>", methods=["POST"])
 def delete_service(service_id):
-    """Delete an existing service."""
+    """Delete a service if it has no associated appointments."""
 
     service = db.get_or_404(Service, service_id)
+
+    if service.appointments:
+        services = Service.query.order_by(Service.name).all()
+
+        return render_template(
+            "services.html",
+            services=services,
+            error="This service cannot be deleted because it has appointments."
+        )
 
     db.session.delete(service)
     db.session.commit()
