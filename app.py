@@ -236,5 +236,83 @@ def add_appointment():
     )
    
 
+@app.route("/appointments/edit/<int:appointment_id>", methods=["GET", "POST"])
+def edit_appointment(appointment_id):
+    """Update an existing appointment."""
+
+    appointment = db.get_or_404(Appointment, appointment_id)
+    services = Service.query.order_by(Service.name).all()
+
+    if request.method == "POST":
+
+        client_name = request.form["client_name"].strip()
+        client_email = request.form["client_email"].strip()
+        appointment_time = request.form["time"]
+        status = request.form["status"]
+        notes = request.form["notes"].strip()
+
+        try:
+            service_id = int(request.form["service_id"])
+
+            year, month, day = request.form["date"].split("-")
+            appointment_date = date(int(year), int(month), int(day))
+
+        except ValueError:
+            return render_template(
+                "edit_appointment.html",
+                appointment=appointment,
+                services=services,
+                error="Please enter valid appointment details."
+            )
+
+        # Validate required fields
+        if not client_name or not client_email or not appointment_time:
+            return render_template(
+                "edit_appointment.html",
+                appointment=appointment,
+                services=services,
+                error="Please complete all required fields."
+            )
+
+        # Check if the selected service exists
+        service = Service.query.filter_by(id=service_id).first()
+
+        if not service:
+            return render_template(
+                "edit_appointment.html",
+                appointment=appointment,
+                services=services,
+                error="Please select a valid service."
+            )
+
+        # Validate appointment status
+        if status not in ["Pending", "Confirmed", "Completed", "Cancelled"]:
+            return render_template(
+                "edit_appointment.html",
+                appointment=appointment,
+                services=services,
+                error="Please select a valid status."
+            )
+
+        # Update the appointment
+        appointment.client_name = client_name
+        appointment.client_email = client_email
+        appointment.date = appointment_date
+        appointment.time = appointment_time
+        appointment.status = status
+        appointment.notes = notes
+        appointment.service_id = service.id
+
+        db.session.commit()
+
+        return redirect(url_for("appointments"))
+
+    return render_template(
+        "edit_appointment.html",
+        appointment=appointment,
+        services=services
+    )
+     
+    
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0")
