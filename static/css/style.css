@@ -124,6 +124,34 @@ main {
     color: #A12626;
 }
 
+/* Recent appointments */
+.recent-appointments {
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: 22px;
+    color: #285D4B;
+}
+
+.section-heading a {
+    font-size: 14px;
+    font-weight: bold;
+    color: #285D4B;
+}
+
+.section-heading a:hover {
+    text-decoration: underline;
+}
+
 /* Page heading */
 .page-heading {
     margin-bottom: 25px;

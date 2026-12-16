@@ -20,7 +20,7 @@ with app.app_context():
 def index():
     """Display the dashboard summary."""
 
-    appointments = Appointment.query.all()
+    appointments = Appointment.query.order_by(Appointment.id.desc()).all()
 
     total_appointments = len(appointments)
     confirmed_appointments = 0
@@ -37,12 +37,15 @@ def index():
         elif appointment.status == "Cancelled":
             cancelled_appointments += 1
 
+    recent_appointments = appointments[:5]
+
     return render_template(
         "index.html",
         total_appointments=total_appointments,
         confirmed_appointments=confirmed_appointments,
         pending_appointments=pending_appointments,
-        cancelled_appointments=cancelled_appointments
+        cancelled_appointments=cancelled_appointments,
+        recent_appointments=recent_appointments
     )
 
 
