@@ -18,7 +18,32 @@ with app.app_context():
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    """Display the dashboard summary."""
+
+    appointments = Appointment.query.all()
+
+    total_appointments = len(appointments)
+    confirmed_appointments = 0
+    pending_appointments = 0
+    cancelled_appointments = 0
+
+    for appointment in appointments:
+        if appointment.status == "Confirmed":
+            confirmed_appointments += 1
+
+        elif appointment.status == "Pending":
+            pending_appointments += 1
+
+        elif appointment.status == "Cancelled":
+            cancelled_appointments += 1
+
+    return render_template(
+        "index.html",
+        total_appointments=total_appointments,
+        confirmed_appointments=confirmed_appointments,
+        pending_appointments=pending_appointments,
+        cancelled_appointments=cancelled_appointments
+    )
 
 
 @app.route("/services")

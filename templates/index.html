@@ -4,13 +4,41 @@
 
 {% block content %}
 
+<!-- Hero section -->
 <section class="hero">
+
     <h1>Manage Your Appointments</h1>
 
     <p>
         A simple system to schedule, view and manage
         client appointments and services.
     </p>
+
+</section>
+
+<!-- Dashboard summary -->
+<section class="dashboard-summary">
+
+    <div class="summary-card">
+        <h2>{{ total_appointments }}</h2>
+        <p>Total Appointments</p>
+    </div>
+
+    <div class="summary-card confirmed-card">
+        <h2>{{ confirmed_appointments }}</h2>
+        <p>Confirmed</p>
+    </div>
+
+    <div class="summary-card pending-card">
+        <h2>{{ pending_appointments }}</h2>
+        <p>Pending</p>
+    </div>
+
+    <div class="summary-card cancelled-card">
+        <h2>{{ cancelled_appointments }}</h2>
+        <p>Cancelled</p>
+    </div>
+
 </section>
 
 {% endblock %}
