@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for
 from models import db, Service, Appointment
+from datetime import date
 
 app = Flask(__name__)
 
@@ -167,6 +168,73 @@ def appointments():
         "appointments.html",
         appointments=appointments
     )
+    
+
+@app.route("/appointments/add", methods=["GET", "POST"])
+def add_appointment():
+    """Create a new appointment."""
+
+    services = Service.query.order_by(Service.name).all()
+
+    if request.method == "POST":
+
+        client_name = request.form["client_name"].strip()
+        client_email = request.form["client_email"].strip()
+        appointment_time = request.form["time"]
+        notes = request.form["notes"].strip()
+
+        try:
+            service_id = int(request.form["service_id"])
+
+            year, month, day = request.form["date"].split("-")
+            appointment_date = date(int(year), int(month), int(day))
+
+        except ValueError:
+            return render_template(
+                "add_appointment.html",
+                services=services,
+                error="Please enter valid appointment details."
+            )
+
+        # Validate client details
+        if not client_name or not client_email or not appointment_time:
+            return render_template(
+                "add_appointment.html",
+                services=services,
+                error="Please complete all required fields."
+            )
+
+        # Check if the selected service exists
+        service = Service.query.filter_by(id=service_id).first()
+
+        if not service:
+            return render_template(
+                "add_appointment.html",
+                services=services,
+                error="Please select a valid service."
+            )
+
+        # Create the appointment
+        appointment = Appointment(
+            client_name=client_name,
+            client_email=client_email,
+            date=appointment_date,
+            time=appointment_time,
+            status="Pending",
+            notes=notes,
+            service_id=service.id
+        )
+
+        db.session.add(appointment)
+        db.session.commit()
+
+        return redirect(url_for("appointments"))
+
+    return render_template(
+        "add_appointment.html",
+        services=services
+    )
+   
 
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0")

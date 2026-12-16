@@ -4,9 +4,14 @@
 
 {% block content %}
 
-<section class="page-heading">
-    <h1>Appointments</h1>
-    <p>View and manage client appointments.</p>
+<section class="page-heading page-heading-actions">
+    <div>
+        <h1>Appointments</h1>
+        <p>View and manage client appointments.</p>
+    </div>
+    <a href="{{ url_for('add_appointment') }}" class="btn">
+        + New Appointment
+    </a>
 </section>
 
 <section class="table-container">

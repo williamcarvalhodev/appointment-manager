@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+
+{% block title %}Add Appointment | Appointment Manager{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <h1>New Appointment</h1>
+    <p>Schedule a new appointment for a client.</p>
+</section>
+
+<section class="form-container">
+
+    {% if error %}
+        <p class="error-message">{{ error }}</p>
+    {% endif %}
+
+    {% if services %}
+
+    <form method="POST">
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="client_name">Client Name *</label>
+                <input
+                    type="text"
+                    id="client_name"
+                    name="client_name"
+                    maxlength="100"
+                    placeholder="Enter client name"
+                    value="{{ request.form.get('client_name', '') }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="client_email">Client Email *</label>
+                <input
+                    type="email"
+                    id="client_email"
+                    name="client_email"
+                    maxlength="150"
+                    placeholder="Enter client email"
+                    value="{{ request.form.get('client_email', '') }}"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="date">Date *</label>
+                <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    value="{{ request.form.get('date', '') }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="time">Time *</label>
+                <input
+                    type="time"
+                    id="time"
+                    name="time"
+                    value="{{ request.form.get('time', '') }}"
+                    required
+                >
+            </div>
+
+        </div>
+
+        <div class="form-group">
+            <label for="service_id">Service *</label>
+
+            <select id="service_id" name="service_id" required>
+
+                <option value="">Select a service</option>
+
+                {% for service in services %}
+                    <option value="{{ service.id }}"
+                        {% if request.form.get('service_id') == service.id|string %}
+                            selected
+                        {% endif %}>
+                        {{ service.name }}
+                    </option>
+                {% endfor %}
+
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Notes</label>
+            <textarea
+                id="notes"
+                name="notes"
+                rows="4"
+                placeholder="Enter additional notes (optional)"
+            >{{ request.form.get('notes', '') }}</textarea>
+        </div>
+
+        <div class="form-actions">
+
+            <button type="submit" class="btn">
+                Create Appointment
+            </button>
+
+            <a href="{{ url_for('appointments') }}"
+               class="btn btn-secondary">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+    {% else %}
+
+        <p class="error-message">
+            Please add a service before creating an appointment.
+        </p>
+
+        <a href="{{ url_for('add_service') }}" class="btn">
+            Add Service
+        </a>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
