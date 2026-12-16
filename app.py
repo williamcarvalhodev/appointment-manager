@@ -312,7 +312,19 @@ def edit_appointment(appointment_id):
         appointment=appointment,
         services=services
     )
-     
+
+
+@app.route("/appointments/delete/<int:appointment_id>", methods=["POST"])
+def delete_appointment(appointment_id):
+    """Delete an existing appointment."""
+
+    appointment = db.get_or_404(Appointment, appointment_id)
+
+    db.session.delete(appointment)
+    db.session.commit()
+
+    return redirect(url_for("appointments"))     
+
     
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0")
