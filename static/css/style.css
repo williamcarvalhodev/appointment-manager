@@ -253,6 +253,35 @@ tbody tr:hover {
     background-color: #F5F7F5;
 }
 
+/* Appointment status labels */
+.status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.status-pending {
+    background-color: #FFF3D6;
+    color: #986800;
+}
+
+.status-confirmed {
+    background-color: #DDEEE2;
+    color: #285D4B;
+}
+
+.status-completed {
+    background-color: #E5EEF8;
+    color: #245A91;
+}
+
+.status-cancelled {
+    background-color: #FDE8E8;
+    color: #A12626;
+}
+
 /* Page heading with actions */
 .page-heading-actions {
     display: flex;

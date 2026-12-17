@@ -17,8 +17,7 @@
         </a>
     </div>
     <div class="hero-image">
-        <img src="{{ url_for('static', filename='images/hero-image.avif') }}"
-             alt="Desk calendar and green plant">
+        <img src="{{ url_for('static', filename='images/hero-image.avif') }}" alt="Desk calendar and green plant">
     </div>
 </section>
 
@@ -71,7 +70,11 @@
                     <td>{{ appointment.time }}</td>
                     <td>{{ appointment.client_name }}</td>
                     <td>{{ appointment.service.name }}</td>
-                    <td>{{ appointment.status }}</td>
+                    <td>
+                        <span class="status status-{{ appointment.status|lower }}">
+                            {{ appointment.status }}
+                        </span>
+                    </td>
                 </tr>
                 {% else %}
                 <tr>

@@ -36,7 +36,11 @@
                 <td>{{ appointment.client_name }}</td>
                 <td>{{ appointment.client_email }}</td>
                 <td>{{ appointment.service.name }}</td>
-                <td>{{ appointment.status }}</td>
+                <td>
+                    <span class="status status-{{ appointment.status|lower }}">
+                        {{ appointment.status }}
+                    </span>
+                </td>
                 <td class="table-actions">
                     <a href="{{ url_for('edit_appointment', appointment_id=appointment.id) }}" class="btn btn-edit">
                         Edit
