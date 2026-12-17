@@ -374,6 +374,14 @@ footer a:hover {
         font-size: 16px;
     }
 
+    .hero-content {
+        max-width: 500px;
+    }
+
+    .hero .btn {
+        margin-top: 20px;
+    }
+
     /* Page heading with actions */
     .page-heading-actions {
         flex-direction: column;

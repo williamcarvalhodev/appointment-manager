@@ -6,11 +6,16 @@
 
 <!-- Hero section -->
 <section class="hero">
-    <h1>Manage Your Appointments</h1>
-    <p>
-        A simple system to schedule, view and manage
-        client appointments and services.
-    </p>
+    <div class="hero-content">
+        <h1>Manage Your Appointments</h1>
+        <p>
+            A simple system to schedule, view and manage
+            client appointments and services.
+        </p>
+        <a href="{{ url_for('add_appointment') }}" class="btn">
+            + New Appointment
+        </a>
+    </div>
 </section>
 
 <!-- Dashboard summary -->
