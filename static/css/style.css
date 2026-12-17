@@ -69,8 +69,25 @@ main {
 
 /* Hero section */
 .hero {
-    background-color: #E5EDE7;
-    padding: 60px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-image {
+    width: 42%;
+    max-width: 440px;
+}
+
+.hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
     border-radius: 8px;
 }
 
@@ -83,6 +100,10 @@ main {
 .hero p {
     font-size: 17px;
     max-width: 500px;
+}
+
+.hero .btn {
+    margin-top: 20px;
 }
 
 /* Dashboard summary */
@@ -363,7 +384,13 @@ footer a:hover {
 
     /* Hero section */
     .hero {
-        padding: 40px 25px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-image {
+        width: 100%;
+        max-width: 100%;
     }
 
     .hero h1 {
@@ -372,14 +399,6 @@ footer a:hover {
 
     .hero p {
         font-size: 16px;
-    }
-
-    .hero-content {
-        max-width: 500px;
-    }
-
-    .hero .btn {
-        margin-top: 20px;
     }
 
     /* Page heading with actions */
