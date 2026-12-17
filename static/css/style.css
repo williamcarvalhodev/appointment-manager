@@ -452,11 +452,58 @@ footer a:hover {
     }
 }
 
+/* Smaller layout */
 @media (max-width: 480px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero {
+        padding: 25px 20px;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+
+    .page-heading h1 {
+        font-size: 26px;
+    }
 
     /* Dashboard summary */
     .dashboard-summary {
         grid-template-columns: 1fr;
     }
 
+    .summary-card {
+        padding: 20px;
+    }
+
+    .table-container {
+        padding: 12px;
+    }
+
+    th,
+    td {
+        padding: 12px;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    footer {
+        font-size: 12px;
+    }
 }
