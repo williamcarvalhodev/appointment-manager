@@ -1,12 +1,22 @@
 from flask import Flask, render_template, request, redirect, url_for
 from models import db, Service, Appointment
 from datetime import date, datetime
+import os
 
 app = Flask(__name__)
 
 # Database configuration
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///appointments.db"
+if app.debug:
+    app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
+        "DATABASE_URL", "sqlite:///appointments.db"
+    )
+else:
+    app.config["SQLALCHEMY_DATABASE_URI"] = os.environ["DATABASE_URL"]
+
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+    "pool_pre_ping": True
+}
 
 # Connect SQLAlchemy to Flask
 db.init_app(app)
@@ -434,6 +444,3 @@ def delete_appointment(appointment_id):
 
     return redirect(url_for("appointments"))
 
-
-if __name__ == "__main__":
-    app.run(debug=True, host="0.0.0.0")
