@@ -14,6 +14,10 @@
     </a>
 </section>
 
+{% if error %}
+    <p class="error-message">{{ error }}</p>
+{% endif %}
+
 <section class="table-container">
     <table>
         <thead>
