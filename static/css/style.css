@@ -133,10 +133,6 @@ main {
     color: #53665B;
 }
 
-.confirmed-card h2 {
-    color: #285D4B;
-}
-
 .pending-card h2 {
     color: #B58219;
 }
@@ -555,15 +551,6 @@ footer a:hover {
 
     .summary-card {
         padding: 20px;
-    }
-
-    .table-container {
-        padding: 12px;
-    }
-
-    th,
-    td {
-        padding: 12px;
     }
 
     .form-actions {
