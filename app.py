@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for
 from models import db, Service, Appointment
-from datetime import date
+from datetime import date, datetime
 
 app = Flask(__name__)
 
@@ -217,6 +217,15 @@ def add_appointment():
 
             year, month, day = request.form["date"].split("-")
             appointment_date = date(int(year), int(month), int(day))
+            hour, minute = appointment_time.split(":")
+
+            appointment_datetime = datetime(
+                int(year),
+                int(month),
+                int(day),
+                int(hour),
+                int(minute)
+            )
 
         except ValueError:
             return render_template(
@@ -231,6 +240,14 @@ def add_appointment():
                 "add_appointment.html",
                 services=services,
                 error="Please complete all required fields."
+            )
+
+        # Prevent appointments in the past
+        if appointment_datetime < datetime.now():
+            return render_template(
+                "add_appointment.html",
+                services=services,
+                error="Invalid date or time. Please select a future date and time."
             )
 
         # Check if the selected service exists
@@ -285,6 +302,15 @@ def edit_appointment(appointment_id):
 
             year, month, day = request.form["date"].split("-")
             appointment_date = date(int(year), int(month), int(day))
+            hour, minute = appointment_time.split(":")
+
+            appointment_datetime = datetime(
+                int(year),
+                int(month),
+                int(day),
+                int(hour),
+                int(minute)
+            )
 
         except ValueError:
             return render_template(
@@ -303,6 +329,16 @@ def edit_appointment(appointment_id):
                 error="Please complete all required fields."
             )
 
+        # Prevent rescheduling appointments to the past
+        if appointment_date != appointment.date or appointment_time != appointment.time:
+            if appointment_datetime < datetime.now():
+                return render_template(
+                    "edit_appointment.html",
+                    appointment=appointment,
+                    services=services,
+                    error="Invalid date or time. Please select a future date and time."
+                )
+                
         # Check if the selected service exists
         service = Service.query.filter_by(id=service_id).first()
 
