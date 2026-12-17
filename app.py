@@ -242,6 +242,22 @@ def add_appointment():
                 error="Please complete all required fields."
             )
 
+        # Validate field lengths and time format
+        if len(client_name) > 100 or len(client_email) > 150 or appointment_time != appointment_datetime.strftime("%H:%M"):
+            return render_template(
+                "add_appointment.html",
+                services=services,
+                error="Please enter valid appointment details."
+            )
+
+        # Validate email address
+        if client_email.count("@") != 1 or client_email.startswith("@") or client_email.endswith("@") or " " in client_email:
+            return render_template(
+                "add_appointment.html",
+                services=services,
+                error="Please enter a valid email address."
+            )
+
         # Prevent appointments in the past
         if appointment_datetime < datetime.now():
             return render_template(
@@ -327,6 +343,24 @@ def edit_appointment(appointment_id):
                 appointment=appointment,
                 services=services,
                 error="Please complete all required fields."
+            )
+
+        # Validate field lengths and time format
+        if len(client_name) > 100 or len(client_email) > 150 or appointment_time != appointment_datetime.strftime("%H:%M"):
+            return render_template(
+                "edit_appointment.html",
+                appointment=appointment,
+                services=services,
+                error="Please enter valid appointment details."
+            )
+
+        # Validate email address
+        if client_email.count("@") != 1 or client_email.startswith("@") or client_email.endswith("@") or " " in client_email:
+            return render_template(
+                "edit_appointment.html",
+                appointment=appointment,
+                services=services,
+                error="Please enter a valid email address."
             )
 
         # Prevent rescheduling appointments to the past
