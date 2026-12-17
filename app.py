@@ -78,7 +78,7 @@ def add_service():
             )
 
         # Validate form data
-        if not name or len(name) > 100 or duration <= 0 or not 0 <= price <= 999999.99:
+        if not name or len(name) > 100 or not 1 <= duration <= 1440 or not 0 <= price <= 999999.99:
             return render_template(
                 "add_service.html",
                 error="Please enter valid service details."
@@ -133,7 +133,7 @@ def edit_service(service_id):
             )
 
         # Validate form data
-        if not name or len(name) > 100 or duration <= 0 or not 0 <= price <= 999999.99:
+        if not name or len(name) > 100 or not 1 <= duration <= 1440 or not 0 <= price <= 999999.99:
             return render_template(
                 "edit_service.html",
                 service=service,
