@@ -441,6 +441,73 @@ footer a:hover {
         grid-template-columns: repeat(2, 1fr);
     }
 
+    .table-container.responsive-table {
+        padding: 0;
+        border: none;
+        background-color: transparent;
+        overflow: visible;
+    }
+
+    .responsive-table table,
+    .responsive-table tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .responsive-table thead {
+        display: none;
+    }
+
+    .responsive-table tr {
+        display: block;
+        background-color: #FFFFFF;
+        border: 1px solid #DFE5E0;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
+
+    .responsive-table td {
+        display: grid;
+        grid-template-columns: 95px minmax(0, 1fr);
+        gap: 12px;
+        padding: 12px;
+        align-items: start;
+        overflow-wrap: anywhere;
+    }
+
+    .responsive-table td[data-label]::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #285D4B;
+    }
+
+    .responsive-table td:last-child {
+        border-bottom: none;
+    }
+
+    .responsive-table td[colspan] {
+        display: block;
+        text-align: center;
+    }
+
+    .responsive-table .table-actions {
+        white-space: normal;
+    }
+
+    .responsive-table .table-action-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .responsive-table .delete-form {
+        margin-left: 0;
+    }
+
+    .responsive-table .status {
+        justify-self: start;
+    }
+
     /* Form */
     .form-row {
         grid-template-columns: 1fr;
