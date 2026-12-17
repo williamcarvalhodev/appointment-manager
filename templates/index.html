@@ -66,11 +66,11 @@
             <tbody>
                 {% for appointment in recent_appointments %}
                 <tr>
-                    <td>{{ appointment.date.strftime("%d/%m/%Y") }}</td>
-                    <td>{{ appointment.time }}</td>
-                    <td>{{ appointment.client_name }}</td>
-                    <td>{{ appointment.service.name }}</td>
-                    <td>
+                    <td data-label="Date">{{ appointment.date.strftime("%d/%m/%Y") }}</td>
+                    <td data-label="Time">{{ appointment.time }}</td>
+                    <td data-label="Client">{{ appointment.client_name }}</td>
+                    <td data-label="Service">{{ appointment.service.name }}</td>
+                    <td data-label="Status">
                         <span class="status status-{{ appointment.status|lower }}">
                             {{ appointment.status }}
                         </span>
