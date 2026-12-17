@@ -171,6 +171,7 @@ def delete_service(service_id):
 
     service = db.get_or_404(Service, service_id)
 
+    # Prevent deletion of services with appointments
     if service.appointments:
         services = Service.query.order_by(Service.name).all()
 
@@ -196,7 +197,7 @@ def appointments():
         "appointments.html",
         appointments=appointments
     )
-    
+
 
 @app.route("/appointments/add", methods=["GET", "POST"])
 def add_appointment():
@@ -262,7 +263,7 @@ def add_appointment():
         "add_appointment.html",
         services=services
     )
-   
+
 
 @app.route("/appointments/edit/<int:appointment_id>", methods=["GET", "POST"])
 def edit_appointment(appointment_id):
@@ -344,15 +345,25 @@ def edit_appointment(appointment_id):
 
 @app.route("/appointments/delete/<int:appointment_id>", methods=["POST"])
 def delete_appointment(appointment_id):
-    """Delete an existing appointment."""
+    """Delete pending or cancelled appointments."""
 
     appointment = db.get_or_404(Appointment, appointment_id)
+
+    # Prevent deletion of confirmed or completed appointments
+    if appointment.status not in ["Pending", "Cancelled"]:
+        appointments = Appointment.query.order_by(Appointment.date).all()
+
+        return render_template(
+            "appointments.html",
+            appointments=appointments,
+            error="Only pending or cancelled appointments can be deleted."
+        )
 
     db.session.delete(appointment)
     db.session.commit()
 
-    return redirect(url_for("appointments"))     
+    return redirect(url_for("appointments"))
 
-    
+
 if __name__ == "__main__":
     app.run(debug=True, host="0.0.0.0")
